@@ -18,6 +18,7 @@ endif()
 # find dependencies
 find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
+find_package(sensor_msgs REQUIRED)
 
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)
@@ -30,9 +31,17 @@ if(BUILD_TESTING)
   ament_lint_auto_find_test_dependencies()
 endif()
 
+add_executable(reading_laser src/reading_laser.cpp)
+ament_target_dependencies(reading_laser rclcpp std_msgs sensor_msgs)
+
 install(DIRECTORY
   launch
   DESTINATION share/${PROJECT_NAME}/
+)
+
+install(TARGETS
+  reading_laser
+  DESTINATION lib/${PROJECT_NAME}/
 )
 
 ament_package()
