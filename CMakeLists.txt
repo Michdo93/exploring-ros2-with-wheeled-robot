@@ -19,6 +19,7 @@ endif()
 find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(sensor_msgs REQUIRED)
+find_package(geometry_msgs REQUIRED)
 
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)
@@ -31,8 +32,13 @@ if(BUILD_TESTING)
   ament_lint_auto_find_test_dependencies()
 endif()
 
+# reading laser
 add_executable(reading_laser src/reading_laser.cpp)
-ament_target_dependencies(reading_laser rclcpp std_msgs sensor_msgs)
+ament_target_dependencies(reading_laser rclcpp sensor_msgs)
+
+# moving robot
+add_executable(moving_robot src/moving_robot.cpp)
+ament_target_dependencies(moving_robot rclcpp geometry_msgs)
 
 install(DIRECTORY
   launch
@@ -40,6 +46,7 @@ install(DIRECTORY
 )
 
 install(TARGETS
+  moving_robot
   reading_laser
   DESTINATION lib/${PROJECT_NAME}/
 )
