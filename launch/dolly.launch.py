@@ -10,7 +10,7 @@ from launch.launch_description_sources import PythonLaunchDescriptionSource
 def generate_launch_description():
 
     pkg_gazebo_ros = get_package_share_directory('gazebo_ros')
-    pkg_dolly_gazebo = get_package_share_directory('dolly_gazebo')
+    pkg_my_package = get_package_share_directory('my_package')
 
     # Gazebo launch
     gazebo = IncludeLaunchDescription(
@@ -22,7 +22,7 @@ def generate_launch_description():
     return LaunchDescription([
         DeclareLaunchArgument(
           'world',
-          default_value=[os.path.join(pkg_dolly_gazebo, 'worlds', 'dolly_empty.world'), ''],
+          default_value=[os.path.join(pkg_my_package, 'worlds', 'map.world'), ''],
           description='SDF world file'),
         gazebo
     ])

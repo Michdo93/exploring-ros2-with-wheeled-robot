@@ -40,14 +40,25 @@ ament_target_dependencies(reading_laser rclcpp sensor_msgs)
 add_executable(moving_robot src/moving_robot.cpp)
 ament_target_dependencies(moving_robot rclcpp geometry_msgs)
 
+# obstacle avoidance
+add_executable(obstacle_avoidance src/obstacle_avoidance.cpp)
+ament_target_dependencies(obstacle_avoidance rclcpp geometry_msgs sensor_msgs)
+
+# wall follower
+add_executable(wall_follower src/wall_follower.cpp)
+ament_target_dependencies(wall_follower rclcpp geometry_msgs sensor_msgs)
+
 install(DIRECTORY
   launch
+  worlds
   DESTINATION share/${PROJECT_NAME}/
 )
 
 install(TARGETS
   moving_robot
   reading_laser
+  obstacle_avoidance
+  wall_follower
   DESTINATION lib/${PROJECT_NAME}/
 )
 
